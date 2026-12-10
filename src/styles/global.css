@@ -249,8 +249,9 @@ footer .bot{display:flex;justify-content:space-between;color:var(--mute);margin-
 /* menu com submenu de serviços */
 header nav{align-items:center}
 .dd{position:relative}
-.ddm{position:absolute;top:100%;left:-16px;min-width:240px;padding:10px;margin-top:10px;border-radius:14px;background:rgba(17,19,24,.96);border:1px solid var(--line);display:grid;opacity:0;pointer-events:none;transform:translateY(-6px);transition:.25s}
-.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;pointer-events:auto;transform:none}
+.ddm{position:absolute;top:100%;left:-16px;min-width:240px;padding:10px;margin-top:10px;border-radius:14px;background:rgba(17,19,24,.96);border:1px solid var(--line);display:grid;opacity:0;pointer-events:none;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility 0s .3s;visibility:hidden}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;pointer-events:auto;transform:none;visibility:visible;transition:opacity .25s,transform .25s,visibility 0s}
 .ddm a{padding:9px 12px;border-radius:8px;opacity:.85!important}
 .ddm a:hover{background:rgba(255,255,255,.06);color:var(--o)}
 /* rodapé */
