@@ -317,11 +317,11 @@ async function telaUsuarios() {
   const linha = (u) => h('tr', {}, h('td', {}, h('b', {}, u.nome), h('br'), h('span', { class: 'help' }, u.email)),
     h('td', {}, u.perfil === 'admin' ? 'Administrador' : 'Editor'), h('td', {}, h('span', { class: 'tag' + (u.ativo ? ' on' : '') }, u.ativo ? 'Ativo' : 'Bloqueado')),
     h('td', {}, u.tem2fa ? '2FA ✓' : '—'),
-    h('td', { style: 'display:flex;gap:6px;flex-wrap:wrap' },
+    h('td', {}, h('div', { style: 'display:flex;gap:6px;flex-wrap:wrap' },
       h('button', { class: 'btn sec sm', onclick: async () => { try { await api('/usuarios', 'PUT', { ...u, perfil: u.perfil === 'admin' ? 'editor' : 'admin' }); telaUsuarios(); } catch (er) { toast(er.message, false); } } }, u.perfil === 'admin' ? 'Tornar editor' : 'Tornar admin'),
       h('button', { class: 'btn sec sm', onclick: async () => { try { await api('/usuarios', 'PUT', { ...u, ativo: !u.ativo }); telaUsuarios(); } catch (er) { toast(er.message, false); } } }, u.ativo ? 'Bloquear' : 'Desbloquear'),
       u.tem2fa ? h('button', { class: 'btn sec sm', onclick: async () => { if (!confirm(`Remover a verificação em duas etapas de ${u.nome}? Use quando a pessoa perdeu o celular.`)) return; try { await api('/2fa/desativar', 'POST', { email: u.email }); telaUsuarios(); } catch (er) { toast(er.message, false); } } }, 'Remover 2FA') : null,
-      u.email !== EU.email ? h('button', { class: 'btn bad sm', onclick: async () => { if (!confirm(`Remover o acesso de ${u.nome}?`)) return; try { await api('/usuarios', 'DELETE', { email: u.email }); telaUsuarios(); } catch (er) { toast(er.message, false); } } }, 'Remover') : null));
+      u.email !== EU.email ? h('button', { class: 'btn bad sm', onclick: async () => { if (!confirm(`Remover o acesso de ${u.nome}?`)) return; try { await api('/usuarios', 'DELETE', { email: u.email }); telaUsuarios(); } catch (er) { toast(er.message, false); } } }, 'Remover') : null)));
   main.replaceChildren(topo('Usuários', 'Só administradores'),
     h('div', { style: 'display:grid;gap:18px' },
       h('div', { class: 'card' }, h('table', {}, h('tr', {}, h('th', {}, 'Pessoa'), h('th', {}, 'Perfil'), h('th', {}, 'Status'), h('th', {}, '2FA'), h('th', {}, '')), ...itens.map(linha))),
