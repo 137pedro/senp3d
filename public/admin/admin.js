@@ -173,7 +173,7 @@ function campo(c, valor, mudou, contexto = {}) {
             idx > 0 ? h('button', { type: 'button', class: 'btn sec sm', onclick: () => { [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]]; mudou(arr); pinta(); } }, '↑') : null,
             h('button', { type: 'button', class: 'btn bad sm', onclick: () => { arr.splice(idx, 1); mudou(arr); pinta(); } }, 'Remover'))),
           ...c.campos.map((sc) => campo(sc, it[sc.id], (nv) => { it[sc.id] = nv; mudou(arr); })))),
-          arr.length < (c.max || 30) ? h('button', { type: 'button', class: 'btn sec sm', onclick: () => { arr.push({}); mudou(arr); pinta(); } }, '+ Adicionar') : null);
+          arr.length < (c.max || 30) ? h('button', { type: 'button', class: 'btn sec sm', onclick: () => { arr.push({}); mudou(arr); pinta(); } }, '+ Adicionar') : '');
       };
       pinta();
       return wrap;
@@ -246,7 +246,7 @@ async function listar(m) {
       h('div', { class: 't' }, h('b', {}, it.dados[m.campoTitulo] || it.id), h('span', { class: 'help' }, m.idCampo ? `/servicos/${it.id}/` : `Ordem ${it.dados.ordem ?? '-'}`)),
       h('span', { class: 'tag' + (it.dados.status !== false ? ' on' : '') }, it.dados.status !== false ? 'No ar' : 'Oculto'),
       h('button', { class: 'btn sec sm', onclick: () => editarItem(m, it) }, 'Editar')))),
-    itens.length ? null : h('p', { class: 'help' }, 'Nenhum item ainda.'));
+    itens.length ? '' : h('p', { class: 'help' }, 'Nenhum item ainda.'));
 }
 
 function editarItem(m, it) {
