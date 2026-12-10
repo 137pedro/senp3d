@@ -176,3 +176,10 @@ if (ck && !saved) {
 }
 
 addEventListener('load', () => ScrollTrigger.refresh());
+
+/* submenu: fecha com atraso para dar tempo de chegar à caixa */
+document.querySelectorAll('.dd').forEach((dd) => {
+  let t;
+  dd.addEventListener('mouseenter', () => { clearTimeout(t); dd.classList.add('open'); });
+  dd.addEventListener('mouseleave', () => { t = setTimeout(() => dd.classList.remove('open'), 350); });
+});
