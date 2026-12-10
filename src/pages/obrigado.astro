@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { waLink } from '../lib/data.js';
+---
+<Base title="Pedido recebido" noindex>
+<section class="phero grid-bg" style="min-height:80vh" data-name="Obrigado">
+  <div class="wrap">
+    <p class="mono o">Pedido recebido</p>
+    <h1>Obrigado! <span class="o">Já estamos olhando sua ideia.</span></h1>
+    <p class="lead">Respondemos pelo contato que você informou. Se preferir, fale agora com a gente no WhatsApp.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px"><a class="btn" href={waLink()} target="_blank" rel="noopener" data-wa="obrigado">Falar no WhatsApp</a><a class="btn ghost" href="/">Voltar ao início</a></div>
+  </div>
+</section>
+</Base>

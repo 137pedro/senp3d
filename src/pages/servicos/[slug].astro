@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { servicos, producoes, empresa, waLink } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return servicos.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const fotos = (s.producoes || []).map((id) => producoes.find((p) => p.id === id)).filter(Boolean);
+const outros = servicos.filter((o) => o.slug !== s.slug);
+const msg = `Olá, vim pelo site da SENP3D e quero um orçamento de ${s.titulo.toLowerCase()}.`;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: s.titulo, description: s.texto, serviceType: s.titulo,
+    provider: { '@id': 'https://senp3d.com.br/#empresa' }, areaServed: 'BR' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://senp3d.com.br/' },
+    { '@type': 'ListItem', position: 2, name: 'Serviços', item: 'https://senp3d.com.br/#servicos' },
+    { '@type': 'ListItem', position: 3, name: s.titulo, item: `https://senp3d.com.br/servicos/${s.slug}/` } ] },
+];
+---
+<Base title={`${s.titulo} em impressão 3D`} description={`${s.resumo} ${s.headline} SENP3D, impressão 3D em Curitiba.`} jsonld={ld} current={s.slug}>
+<section class="phero grid-bg" data-name={s.titulo}>
+  <div class="wrap">
+    <p class="mono crumbs"><a href="/">Início</a> / <a href="/#servicos">Serviços</a> / <span class="o">{s.titulo}</span></p>
+    <h1>{s.titulo}: <span class="o">{s.headline}</span></h1>
+    <p class="lead">{s.texto}</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+      <a class="btn" href={waLink(msg)} target="_blank" rel="noopener" data-wa={`servico-${s.slug}`}>Pedir orçamento no WhatsApp</a>
+      <a class="btn ghost" href="/#orcamento">Usar o formulário</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec light" data-name="Como funciona">
+  <div class="wrap">
+    <p class="mono eyebrow">Por que com a SENP3D</p>
+    <h2 class="h2">Do rascunho à peça pronta.</h2>
+    <div class="ben">{(s.beneficios || []).map((b, i) => <div><span class="mono o">{String(i + 1).padStart(2, '0')}</span><b>{b.titulo}</b><p>{b.texto}</p></div>)}</div>
+  </div>
+</section>
+
+{fotos.length > 0 && (
+<section class="sec grid-bg" data-name="Produções">
+  <div class="wrap">
+    <p class="mono eyebrow o">Produções</p>
+    <h2 class="h2">Peças que já fizemos.</h2>
+    <div class="gal">{fotos.map((p) => <figure><img src={p.fotos[0].imagem} alt={p.titulo} loading="lazy" width="800" height="800"><figcaption>{p.titulo}</figcaption></figure>)}</div>
+  </div>
+</section>
+)}
+
+<section class="sec orange" data-name="Orçamento">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap">
+    <div><h2 class="h2">Vamos criar a sua?</h2><p class="mono" style="margin-top:16px;opacity:.8">Pedido mínimo: {empresa.pedidoMinimo} · Produção: {empresa.prazoProducao}</p></div>
+    <a class="btn dark" href={waLink(msg)} target="_blank" rel="noopener" data-wa={`servico-${s.slug}-final`}>Falar no WhatsApp</a>
+  </div>
+</section>
+
+<section class="sec" data-name="Outros serviços">
+  <div class="wrap">
+    <p class="mono eyebrow o">Outros serviços</p>
+    <div class="svc" style="border-color:var(--line)">{outros.map((o, i) => <a href={`/servicos/${o.slug}/`} style="border-color:var(--line)"><span class="num mono">{String(i + 1).padStart(2, '0')}</span><h3>{o.titulo}</h3><p>{o.resumo}</p><span class="arr" aria-hidden="true">→</span></a>)}</div>
+  </div>
+</section>
+</Base>

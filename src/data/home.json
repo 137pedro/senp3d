@@ -1,0 +1,59 @@
+{
+  "heroEtiqueta": "Creator Lab · Impressão 3D em Curitiba",
+  "heroTitulo1": "Sua ideia,",
+  "heroTitulo2": "nossa criação.",
+  "heroTexto": "Creator Lab de Curitiba. Criamos produtos próprios, peças personalizadas e soluções para marcas, do projeto à peça pronta.",
+  "heroVideo": "/vid/produtos.mp4",
+  "manifesto": "Toda peça começa como uma conversa. Depois vira arquivo, depois camada, até virar algo que você pode segurar.",
+  "pilares": [
+    {
+      "titulo": "Criação",
+      "texto": "Partimos da sua ideia, de um rascunho ou de um arquivo pronto."
+    },
+    {
+      "titulo": "Precisão",
+      "texto": "Modelagem e testes antes da peça final."
+    },
+    {
+      "titulo": "Acabamento",
+      "texto": "Cor, encaixe e detalhe pensados para o uso."
+    },
+    {
+      "titulo": "Proximidade",
+      "texto": "Você acompanha cada etapa com quem está fazendo."
+    }
+  ],
+  "etapas": [
+    {
+      "titulo": "Conversa",
+      "texto": "Você conta a ideia, manda referência, foto ou arquivo 3D.",
+      "rotulo": "Briefing"
+    },
+    {
+      "titulo": "Modelagem",
+      "texto": "Desenhamos ou ajustamos o arquivo e você aprova antes de imprimir.",
+      "rotulo": "Arquivo 3D"
+    },
+    {
+      "titulo": "Impressão",
+      "texto": "Camada por camada, com teste de encaixe quando a peça pede.",
+      "rotulo": "Produção"
+    },
+    {
+      "titulo": "Entrega",
+      "texto": "Acabamento, conferência e a peça na sua mão.",
+      "rotulo": "Pronto"
+    }
+  ],
+  "fundadoresTexto": "O S e o P do símbolo são de Sendeski e Santos. Quem atende você é quem modela e imprime a sua peça.",
+  "fundadores": [
+    {
+      "nome": "Lucas Sendeski",
+      "cargo": "Cofundador"
+    },
+    {
+      "nome": "Pedro Santos",
+      "cargo": "Cofundador"
+    }
+  ]
+}

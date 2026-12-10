@@ -1,0 +1,14 @@
+{
+  "titulo": "Chaveiro Jbiz",
+  "subtitulo": "Nome em relevo",
+  "novo": false,
+  "fotos": [
+    {
+      "imagem": "/img/p-jbiz-a.webp",
+      "legenda": ""
+    }
+  ],
+  "servico": "",
+  "status": true,
+  "ordem": 6
+}

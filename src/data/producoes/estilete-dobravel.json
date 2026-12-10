@@ -1,0 +1,22 @@
+{
+  "titulo": "Estilete dobrável",
+  "subtitulo": "Personalizado",
+  "novo": false,
+  "fotos": [
+    {
+      "imagem": "/img/p-estilete-a.webp",
+      "legenda": ""
+    },
+    {
+      "imagem": "/img/p-estilete-b.webp",
+      "legenda": ""
+    },
+    {
+      "imagem": "/img/p-estilete-c.webp",
+      "legenda": ""
+    }
+  ],
+  "servico": "",
+  "status": true,
+  "ordem": 4
+}

@@ -1,0 +1,18 @@
+{
+  "titulo": "Kettle Aliança",
+  "subtitulo": "Chaveiro porta-alianças",
+  "novo": true,
+  "fotos": [
+    {
+      "imagem": "/img/p-kettle-a.webp",
+      "legenda": "Lilás"
+    },
+    {
+      "imagem": "/img/p-kettle-b.webp",
+      "legenda": "Grafite"
+    }
+  ],
+  "servico": "",
+  "status": true,
+  "ordem": 2
+}

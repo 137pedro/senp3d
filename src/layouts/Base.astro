@@ -1,0 +1,160 @@
+---
+import '../styles/global.css';
+import Defs from '../components/Defs.astro';
+import { empresa, seo, rastreamento as rt, servicos, waLink, instaLink } from '../lib/data.js';
+
+const { title, description, noindex = false, jsonld = [], current = '' } = Astro.props;
+const pageTitle = title ? `${title} | ${empresa.nome}` : seo.titulo;
+const desc = description || seo.descricao;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(seo.imagem || '/img/og.jpg', Astro.site).href;
+const base = Astro.url.pathname === '/' ? '' : '/';
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': 'https://senp3d.com.br/#empresa',
+    name: empresa.nome,
+    description: seo.descricao,
+    url: 'https://senp3d.com.br/',
+    image: ogImage,
+    logo: new URL('/icon-512.png', Astro.site).href,
+    email: empresa.email,
+    telephone: '+' + empresa.whatsapp,
+    address: { '@type': 'PostalAddress', addressLocality: empresa.cidade, addressRegion: empresa.uf, addressCountry: 'BR' },
+    areaServed: 'BR',
+    sameAs: empresa.instagram ? [instaLink()] : [],
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: empresa.nome, url: 'https://senp3d.com.br/' },
+  ...jsonld,
+];
+const consentDefault = rt.modoCookies === 'pedir' ? 'denied' : 'granted';
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{pageTitle}</title>
+<meta name="description" content={desc}>
+{seo.keywords && <meta name="keywords" content={seo.keywords}>}
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex,follow">}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content={empresa.nome}>
+<meta property="og:title" content={pageTitle}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111318">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+{rt.googleVerificacao && <meta name="google-site-verification" content={rt.googleVerificacao}>}
+{rt.bingVerificacao && <meta name="msvalidate.01" content={rt.bingVerificacao}>}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+
+<!-- Rastreamento: carrega sempre; Consent Mode v2 controla os cookies -->
+<script is:inline define:vars={{ ga4: rt.ga4, ads: rt.googleAds, adsLabel: rt.googleAdsRotulo, pixel: rt.metaPixel, consentDefault, modo: rt.modoCookies }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+  var saved = null; try { saved = localStorage.getItem('senp3d-consent'); } catch (e) {}
+  var st = saved || consentDefault;
+  gtag('consent', 'default', { ad_storage: st, ad_user_data: st, ad_personalization: st, analytics_storage: st, wait_for_update: 500 });
+  window.SENP = { ads: ads, adsLabel: adsLabel, pixel: pixel, modo: modo };
+  if (ga4 || ads) {
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (ga4 || ads);
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    if (ga4) gtag('config', ga4);
+    if (ads) gtag('config', ads);
+  }
+  if (pixel) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    if (st === 'denied') fbq('consent', 'revoke');
+    fbq('init', pixel); fbq('track', 'PageView');
+  }
+</script>
+</head>
+<body>
+<Defs />
+
+<div class="rail" aria-hidden="true">
+  <span class="mono vt">SENP3D · Creator Lab</span>
+  <div class="track"><div class="fill"></div><div class="head"></div></div>
+  <span class="mono vt" id="pct">000%</span>
+</div>
+<div class="layerTag mono" aria-hidden="true">Camada <b id="lay">001</b> / 400 · <span id="secName">Início</span></div>
+
+<header id="hd">
+  <a href="/" aria-label="SENP3D, início"><svg class="logo"><use href="#logoH"/></svg></a>
+  <nav aria-label="Principal">
+    <a href={`${base}#lab`}>O lab</a>
+    <a href={`${base}#producoes`}>Produções</a>
+    <div class="dd"><a href={`${base}#servicos`}>Serviços</a>
+      <div class="ddm">{servicos.map((s) => <a href={`/servicos/${s.slug}/`} aria-current={current === s.slug ? 'page' : undefined}>{s.titulo}</a>)}</div>
+    </div>
+    <a href={`${base}#processo`}>Processo</a>
+    <a href={`${base}#faq`}>Dúvidas</a>
+  </nav>
+  <a class="btn" href={`${base}#orcamento`}>Pedir orçamento</a>
+</header>
+
+<main>
+  <slot />
+</main>
+
+<a class="wa-float" href={waLink()} target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-wa="flutuante"><svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.7 14.7 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.5z"/></svg></a>
+<button class="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<footer class="grid-bg">
+  <div class="wrap">
+    <div class="fcta">
+      <p class="h2" style="font-size:clamp(28px,3vw,42px)">Tem uma ideia? <span class="o">Vamos imprimir.</span></p>
+      <a class="btn" href={waLink()} target="_blank" rel="noopener" data-wa="rodape-cta">Falar no WhatsApp</a>
+    </div>
+    <div class="fgrid">
+      <div class="brand">
+        <svg class="flogo" viewBox="0 0 1855 560" role="img" aria-label="SENP3D"><use href="#logoH" width="1855" height="560"/></svg>
+        <p>Creator Lab de impressão 3D em Curitiba. Produtos próprios, peças personalizadas e soluções para marcas.</p>
+        <div class="social">
+          <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp" data-wa="rodape-icone">WhatsApp</a>
+          {empresa.instagram && <a href={instaLink()} target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>}
+        </div>
+      </div>
+      <div><span class="mono">Navegação</span><a href={`${base}#lab`}>O lab</a><a href={`${base}#producoes`}>Produções</a><a href={`${base}#processo`}>Processo</a><a href={`${base}#faq`}>Dúvidas</a><a href="/privacidade/">Privacidade</a></div>
+      <div><span class="mono">Serviços</span>{servicos.map((s) => <a href={`/servicos/${s.slug}/`}>{s.titulo}</a>)}</div>
+      <div><span class="mono">Contato</span>
+        <a href={waLink()} target="_blank" rel="noopener" data-wa="rodape">WhatsApp {empresa.telefoneExibicao}</a>
+        <a href={`mailto:${empresa.email}`}>{empresa.email}</a>
+        {empresa.instagram && <a href={instaLink()} target="_blank" rel="noopener">Instagram @{empresa.instagram}</a>}
+        <span class="info">{empresa.cidade} · {empresa.uf}<br>{empresa.atendimento}</span>
+        <span class="info">Pedido mínimo: {empresa.pedidoMinimo}<br>Produção: {empresa.prazoProducao}</span>
+      </div>
+    </div>
+    <div class="bot mono">
+      <span class="done">● Impressão concluída · 100%</span>
+      <span>© {new Date().getFullYear()} {empresa.nome}{empresa.cnpj && ` · CNPJ ${empresa.cnpj}`} · Todos os direitos reservados</span>
+      <span>Site por STAGE 4</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie" id="cookie" hidden>
+  <p>Usamos cookies para medir visitas e melhorar o site. <a href="/privacidade/">Saiba mais</a>.</p>
+  <div><button type="button" class="btn ghost" data-c="denied">Recusar</button><button type="button" class="btn" data-c="granted">{rt.modoCookies === 'pedir' ? 'Aceitar' : 'Entendi'}</button></div>
+</div>
+
+<script>
+  import '../lib/site.js';
+</script>
+</body>
+</html>

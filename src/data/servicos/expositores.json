@@ -1,0 +1,24 @@
+{
+  "titulo": "Expositores e peças de apoio",
+  "slug": "expositores",
+  "resumo": "Displays e suportes para lojas, eventos e vitrines.",
+  "headline": "Seu produto em destaque.",
+  "texto": "Displays, suportes e peças de apoio para vitrines, balcões e eventos, no tamanho e na cor da sua marca.",
+  "beneficios": [
+    {
+      "titulo": "Aprovação antes",
+      "texto": "Você vê o modelo e aprova antes de imprimir."
+    },
+    {
+      "titulo": "Pedido mínimo de 10",
+      "texto": "Pequenas séries com o mesmo cuidado da primeira peça."
+    },
+    {
+      "titulo": "5 dias úteis",
+      "texto": "Prazo de produção depois da aprovação do modelo."
+    }
+  ],
+  "producoes": [],
+  "status": true,
+  "ordem": 5
+}

@@ -1,0 +1,18 @@
+{
+  "titulo": "Porta-copo resinado",
+  "subtitulo": "Personalizado",
+  "novo": true,
+  "fotos": [
+    {
+      "imagem": "/img/p-copo-a.webp",
+      "legenda": ""
+    },
+    {
+      "imagem": "/img/p-copo-b.webp",
+      "legenda": ""
+    }
+  ],
+  "servico": "",
+  "status": true,
+  "ordem": 3
+}

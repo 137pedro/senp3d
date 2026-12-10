@@ -1,0 +1,504 @@
+{
+ "modulos": [
+  {
+   "id": "empresa",
+   "titulo": "Empresa",
+   "grupo": "Configurações",
+   "tipo": "unico",
+   "arquivo": "src/data/empresa.json",
+   "campos": [
+    {
+     "id": "nome",
+     "rotulo": "Nome da empresa",
+     "tipo": "texto",
+     "obrigatorio": true
+    },
+    {
+     "id": "email",
+     "rotulo": "E-mail de contato",
+     "tipo": "texto",
+     "padrao": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    {
+     "id": "whatsapp",
+     "rotulo": "WhatsApp (só números, com 55 e DDD)",
+     "tipo": "texto",
+     "padrao": "^55\\d{10,11}$",
+     "ajuda": "Ex.: 5541996760161"
+    },
+    {
+     "id": "telefoneExibicao",
+     "rotulo": "Telefone como aparece no site",
+     "tipo": "texto"
+    },
+    {
+     "id": "mensagemWhatsapp",
+     "rotulo": "Mensagem padrão do WhatsApp",
+     "tipo": "textarea"
+    },
+    {
+     "id": "instagram",
+     "rotulo": "Instagram (sem @)",
+     "tipo": "texto"
+    },
+    {
+     "id": "cidade",
+     "rotulo": "Cidade",
+     "tipo": "texto"
+    },
+    {
+     "id": "uf",
+     "rotulo": "UF",
+     "tipo": "texto"
+    },
+    {
+     "id": "atendimento",
+     "rotulo": "Frase de atendimento",
+     "tipo": "texto"
+    },
+    {
+     "id": "pedidoMinimo",
+     "rotulo": "Pedido mínimo",
+     "tipo": "texto"
+    },
+    {
+     "id": "prazoProducao",
+     "rotulo": "Prazo de produção",
+     "tipo": "texto"
+    },
+    {
+     "id": "cnpj",
+     "rotulo": "CNPJ (deixe vazio enquanto não existir)",
+     "tipo": "texto"
+    },
+    {
+     "id": "formspreeId",
+     "rotulo": "Código do formulário (Formspree)",
+     "tipo": "texto",
+     "padrao": "^[a-zA-Z0-9]{6,12}$",
+     "ajuda": "Sem código, o formulário abre o WhatsApp com a mensagem preenchida."
+    },
+    {
+     "id": "mostrarAvaliacoes",
+     "rotulo": "Mostrar avaliações no site",
+     "tipo": "toggle",
+     "ajuda": "Ligue quando houver avaliações publicadas no módulo Avaliações."
+    }
+   ]
+  },
+  {
+   "id": "seo",
+   "titulo": "SEO",
+   "grupo": "Configurações",
+   "tipo": "unico",
+   "arquivo": "src/data/seo.json",
+   "campos": [
+    {
+     "id": "titulo",
+     "rotulo": "Título do site",
+     "tipo": "texto",
+     "max": 70,
+     "ajuda": "Marca primeiro. Até 60 caracteres."
+    },
+    {
+     "id": "descricao",
+     "rotulo": "Descrição",
+     "tipo": "textarea",
+     "max": 160,
+     "ajuda": "Até 160 caracteres. Aparece no Google."
+    },
+    {
+     "id": "keywords",
+     "rotulo": "Palavras-chave",
+     "tipo": "texto"
+    },
+    {
+     "id": "imagem",
+     "rotulo": "Imagem de compartilhamento (1200×630)",
+     "tipo": "imagem"
+    }
+   ]
+  },
+  {
+   "id": "rastreamento",
+   "titulo": "Rastreamento e anúncios",
+   "grupo": "Configurações",
+   "tipo": "unico",
+   "arquivo": "src/data/rastreamento.json",
+   "campos": [
+    {
+     "id": "ga4",
+     "rotulo": "Google Analytics 4 (G-…)",
+     "tipo": "texto",
+     "padrao": "^G-[A-Z0-9]{4,16}$",
+     "extrair": "G-[A-Z0-9]{4,16}"
+    },
+    {
+     "id": "googleAds",
+     "rotulo": "Google Ads (AW-…)",
+     "tipo": "texto",
+     "padrao": "^AW-\\d{6,14}$",
+     "extrair": "AW-\\d{6,14}"
+    },
+    {
+     "id": "googleAdsRotulo",
+     "rotulo": "Rótulo da conversão do Google Ads",
+     "tipo": "texto",
+     "padrao": "^[A-Za-z0-9_-]{4,40}$"
+    },
+    {
+     "id": "metaPixel",
+     "rotulo": "Pixel da Meta (só números)",
+     "tipo": "texto",
+     "padrao": "^\\d{10,20}$",
+     "extrair": "\\d{10,20}"
+    },
+    {
+     "id": "modoCookies",
+     "rotulo": "Aviso de cookies",
+     "tipo": "selecao",
+     "opcoes": [
+      {
+       "valor": "informar",
+       "rotulo": "Informar e permitir recusar (padrão de mercado)"
+      },
+      {
+       "valor": "pedir",
+       "rotulo": "Pedir consentimento antes (mais rígido)"
+      }
+     ]
+    },
+    {
+     "id": "googleVerificacao",
+     "rotulo": "Verificação do Google Search Console (código)",
+     "tipo": "texto",
+     "extrair": "content=\"([^\"]+)\""
+    },
+    {
+     "id": "bingVerificacao",
+     "rotulo": "Verificação do Bing (código)",
+     "tipo": "texto",
+     "extrair": "content=\"([^\"]+)\""
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "titulo": "Página inicial",
+   "grupo": "Conteúdo",
+   "tipo": "unico",
+   "arquivo": "src/data/home.json",
+   "campos": [
+    {
+     "id": "heroEtiqueta",
+     "rotulo": "Frase de busca (H1 pequeno)",
+     "tipo": "texto"
+    },
+    {
+     "id": "heroTitulo1",
+     "rotulo": "Título, linha 1",
+     "tipo": "texto"
+    },
+    {
+     "id": "heroTitulo2",
+     "rotulo": "Título, linha 2 (laranja)",
+     "tipo": "texto"
+    },
+    {
+     "id": "heroTexto",
+     "rotulo": "Texto da capa",
+     "tipo": "textarea"
+    },
+    {
+     "id": "manifesto",
+     "rotulo": "Manifesto (O lab)",
+     "tipo": "textarea"
+    },
+    {
+     "id": "pilares",
+     "rotulo": "Pilares",
+     "tipo": "lista",
+     "campos": [
+      {
+       "id": "titulo",
+       "rotulo": "Título",
+       "tipo": "texto"
+      },
+      {
+       "id": "texto",
+       "rotulo": "Texto",
+       "tipo": "textarea"
+      }
+     ],
+     "max": 4
+    },
+    {
+     "id": "etapas",
+     "rotulo": "Etapas do processo",
+     "tipo": "lista",
+     "campos": [
+      {
+       "id": "titulo",
+       "rotulo": "Título",
+       "tipo": "texto"
+      },
+      {
+       "id": "texto",
+       "rotulo": "Texto",
+       "tipo": "textarea"
+      },
+      {
+       "id": "rotulo",
+       "rotulo": "Rótulo",
+       "tipo": "texto"
+      }
+     ],
+     "max": 6
+    },
+    {
+     "id": "fundadoresTexto",
+     "rotulo": "Texto 'Quem faz'",
+     "tipo": "textarea"
+    },
+    {
+     "id": "fundadores",
+     "rotulo": "Fundadores",
+     "tipo": "lista",
+     "campos": [
+      {
+       "id": "nome",
+       "rotulo": "Nome",
+       "tipo": "texto"
+      },
+      {
+       "id": "cargo",
+       "rotulo": "Cargo",
+       "tipo": "texto"
+      }
+     ],
+     "max": 6
+    }
+   ]
+  },
+  {
+   "id": "producoes",
+   "titulo": "Produções",
+   "grupo": "Conteúdo",
+   "tipo": "lista",
+   "pasta": "src/data/producoes",
+   "campoTitulo": "titulo",
+   "campos": [
+    {
+     "id": "titulo",
+     "rotulo": "Nome da peça",
+     "tipo": "texto",
+     "obrigatorio": true
+    },
+    {
+     "id": "subtitulo",
+     "rotulo": "Categoria / subtítulo",
+     "tipo": "texto"
+    },
+    {
+     "id": "novo",
+     "rotulo": "Selo 'Novo'",
+     "tipo": "toggle",
+     "ajuda": "Mostra o selo laranja 'Novo' no card."
+    },
+    {
+     "id": "fotos",
+     "rotulo": "Fotos (se revezam no card)",
+     "tipo": "lista",
+     "campos": [
+      {
+       "id": "imagem",
+       "rotulo": "Foto",
+       "tipo": "imagem"
+      },
+      {
+       "id": "legenda",
+       "rotulo": "Legenda (ex.: cor)",
+       "tipo": "texto"
+      }
+     ],
+     "max": 8
+    },
+    {
+     "id": "status",
+     "rotulo": "Publicado",
+     "tipo": "toggle",
+     "ajuda": "Quando desligado, o item some do site, mas continua salvo aqui."
+    },
+    {
+     "id": "ordem",
+     "rotulo": "Ordem",
+     "tipo": "numero",
+     "ajuda": "Números menores aparecem primeiro."
+    }
+   ]
+  },
+  {
+   "id": "servicos",
+   "titulo": "Serviços",
+   "grupo": "Conteúdo",
+   "tipo": "lista",
+   "pasta": "src/data/servicos",
+   "campoTitulo": "titulo",
+   "idCampo": "slug",
+   "campos": [
+    {
+     "id": "titulo",
+     "rotulo": "Nome do serviço",
+     "tipo": "texto",
+     "obrigatorio": true
+    },
+    {
+     "id": "slug",
+     "rotulo": "Endereço da página",
+     "tipo": "slug",
+     "de": "titulo",
+     "prefixo": "/servicos/"
+    },
+    {
+     "id": "resumo",
+     "rotulo": "Resumo (lista da home)",
+     "tipo": "textarea"
+    },
+    {
+     "id": "headline",
+     "rotulo": "Frase de destaque",
+     "tipo": "texto"
+    },
+    {
+     "id": "texto",
+     "rotulo": "Texto da página",
+     "tipo": "textarea"
+    },
+    {
+     "id": "beneficios",
+     "rotulo": "Benefícios",
+     "tipo": "lista",
+     "campos": [
+      {
+       "id": "titulo",
+       "rotulo": "Título",
+       "tipo": "texto"
+      },
+      {
+       "id": "texto",
+       "rotulo": "Texto",
+       "tipo": "textarea"
+      }
+     ],
+     "max": 6
+    },
+    {
+     "id": "producoes",
+     "rotulo": "Produções mostradas na página",
+     "tipo": "referencias",
+     "modulo": "producoes"
+    },
+    {
+     "id": "status",
+     "rotulo": "Publicado",
+     "tipo": "toggle",
+     "ajuda": "LIGADO: a página /servicos/<endereço> vai ao ar e aparece no menu. DESLIGADO: sai do site."
+    },
+    {
+     "id": "ordem",
+     "rotulo": "Ordem",
+     "tipo": "numero",
+     "ajuda": "Números menores aparecem primeiro."
+    }
+   ]
+  },
+  {
+   "id": "faq",
+   "titulo": "Dúvidas (FAQ)",
+   "grupo": "Conteúdo",
+   "tipo": "lista",
+   "pasta": "src/data/faq",
+   "campoTitulo": "pergunta",
+   "campos": [
+    {
+     "id": "pergunta",
+     "rotulo": "Pergunta",
+     "tipo": "texto",
+     "obrigatorio": true
+    },
+    {
+     "id": "resposta",
+     "rotulo": "Resposta",
+     "tipo": "textarea"
+    },
+    {
+     "id": "status",
+     "rotulo": "Publicado",
+     "tipo": "toggle",
+     "ajuda": "Quando desligado, o item some do site, mas continua salvo aqui."
+    },
+    {
+     "id": "ordem",
+     "rotulo": "Ordem",
+     "tipo": "numero",
+     "ajuda": "Números menores aparecem primeiro."
+    }
+   ]
+  },
+  {
+   "id": "avaliacoes",
+   "titulo": "Avaliações",
+   "grupo": "Conteúdo",
+   "tipo": "lista",
+   "pasta": "src/data/avaliacoes",
+   "campoTitulo": "nome",
+   "campos": [
+    {
+     "id": "nome",
+     "rotulo": "Nome",
+     "tipo": "texto",
+     "obrigatorio": true
+    },
+    {
+     "id": "texto",
+     "rotulo": "Avaliação",
+     "tipo": "textarea"
+    },
+    {
+     "id": "nota",
+     "rotulo": "Nota (1 a 5)",
+     "tipo": "numero",
+     "min": 1,
+     "maxValor": 5
+    },
+    {
+     "id": "origem",
+     "rotulo": "Origem",
+     "tipo": "selecao",
+     "opcoes": [
+      {
+       "valor": "manual",
+       "rotulo": "Manual"
+      },
+      {
+       "valor": "google",
+       "rotulo": "Google"
+      }
+     ]
+    },
+    {
+     "id": "status",
+     "rotulo": "Publicado",
+     "tipo": "toggle",
+     "ajuda": "Quando desligado, o item some do site, mas continua salvo aqui."
+    },
+    {
+     "id": "ordem",
+     "rotulo": "Ordem",
+     "tipo": "numero",
+     "ajuda": "Números menores aparecem primeiro."
+    }
+   ]
+  }
+ ]
+}

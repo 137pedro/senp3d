@@ -1,0 +1,18 @@
+{
+  "titulo": "Chaveiro Rancho SFS",
+  "subtitulo": "Brinde de marca",
+  "novo": false,
+  "fotos": [
+    {
+      "imagem": "/img/p-rancho-b.webp",
+      "legenda": ""
+    },
+    {
+      "imagem": "/img/p-rancho-a.webp",
+      "legenda": ""
+    }
+  ],
+  "servico": "",
+  "status": true,
+  "ordem": 5
+}

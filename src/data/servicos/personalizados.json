@@ -1,0 +1,28 @@
+{
+  "titulo": "Personalizados",
+  "slug": "personalizados",
+  "resumo": "Nomes, presentes e objetos com a sua cara.",
+  "headline": "Peças com o seu nome, a sua ideia e a sua cor.",
+  "texto": "Chaveiros, presentes, objetos de mesa e peças únicas desenhadas a partir da sua ideia. Você manda a referência, a gente modela, mostra antes e imprime.",
+  "beneficios": [
+    {
+      "titulo": "Aprovação antes",
+      "texto": "Você vê o modelo e aprova antes de imprimir."
+    },
+    {
+      "titulo": "Pedido mínimo de 10",
+      "texto": "Pequenas séries com o mesmo cuidado da primeira peça."
+    },
+    {
+      "titulo": "5 dias úteis",
+      "texto": "Prazo de produção depois da aprovação do modelo."
+    }
+  ],
+  "producoes": [
+    "chaveiro-jbiz",
+    "kettle-alianca",
+    "estilete-dobravel"
+  ],
+  "status": true,
+  "ordem": 1
+}

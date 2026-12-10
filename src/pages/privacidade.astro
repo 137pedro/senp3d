@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { empresa } from '../lib/data.js';
+const atualizado = '10 de dezembro de 2026';
+---
+<Base title="Política de privacidade" description="Como a SENP3D coleta, usa e protege seus dados pessoais, de acordo com a LGPD.">
+<section class="phero grid-bg" data-name="Privacidade">
+  <div class="wrap">
+    <p class="mono o">Política de privacidade</p>
+    <h1>Seus dados, <span class="o">com cuidado.</span></h1>
+    <p class="lead">Última atualização: {atualizado}.</p>
+  </div>
+</section>
+<section class="sec" style="padding-top:0" data-name="Privacidade">
+  <div class="wrap legal">
+    <p>Esta política explica como a {empresa.nome}, Creator Lab de impressão 3D com sede em {empresa.cidade}/{empresa.uf}, trata os dados pessoais de quem visita o site senp3d.com.br e de quem entra em contato com a gente, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, "LGPD").</p>
+
+    <h2>1. Quem é o controlador</h2>
+    <p>O controlador dos dados é a {empresa.nome}. Para qualquer assunto sobre seus dados, inclusive para exercer seus direitos, fale com a gente pelo e-mail <a href={`mailto:${empresa.email}`}>{empresa.email}</a>.</p>
+
+    <h2>2. Quais dados coletamos</h2>
+    <ul>
+      <li><b>Dados que você nos envia:</b> nome, e-mail ou telefone/WhatsApp, a descrição do que deseja criar e arquivos ou referências que você compartilhar, pelo formulário, por e-mail ou pelo WhatsApp.</li>
+      <li><b>Dados de navegação:</b> páginas visitadas, tempo de visita, tipo de dispositivo e navegador, cidade aproximada e origem do acesso, coletados por ferramentas de medição quando estiverem ativas no site.</li>
+    </ul>
+
+    <h2>3. Para que usamos e com qual base legal</h2>
+    <ul>
+      <li><b>Responder pedidos de orçamento e produzir as peças:</b> execução de contrato ou de procedimentos preliminares a pedido do titular (art. 7º, V).</li>
+      <li><b>Manter o histórico de atendimento e cumprir obrigações legais e fiscais:</b> cumprimento de obrigação legal (art. 7º, II) e exercício regular de direitos (art. 7º, VI).</li>
+      <li><b>Medir visitas e melhorar o site:</b> legítimo interesse (art. 7º, IX) ou consentimento (art. 7º, I), conforme a escolha feita no aviso de cookies.</li>
+      <li><b>Mostrar anúncios e medir campanhas, quando houver:</b> consentimento (art. 7º, I).</li>
+    </ul>
+    <p>Não vendemos seus dados e não os usamos para finalidades diferentes das descritas aqui.</p>
+
+    <h2>4. Cookies e ferramentas de medição</h2>
+    <p>O site pode usar o Google Analytics, o Google Ads e o Pixel da Meta para entender como as pessoas chegam e usam o site. Essas ferramentas usam o modo de consentimento: se você recusar no aviso de cookies, elas funcionam sem gravar cookies de identificação. Você também pode apagar ou bloquear cookies nas configurações do seu navegador a qualquer momento.</p>
+
+    <h2>5. Com quem compartilhamos</h2>
+    <p>Compartilhamos dados apenas com fornecedores necessários para o site e o atendimento funcionarem: hospedagem e segurança (Cloudflare), envio do formulário (Formspree), mensagens (WhatsApp/Meta), e-mail (Google) e medição (Google e Meta, quando ativas). Também podemos compartilhar dados quando a lei ou uma autoridade exigir.</p>
+
+    <h2>6. Transferência internacional</h2>
+    <p>Alguns desses fornecedores armazenam dados fora do Brasil. Nesses casos, a transferência segue o art. 33 da LGPD, com fornecedores que adotam cláusulas contratuais e padrões de segurança adequados.</p>
+
+    <h2>7. Por quanto tempo guardamos</h2>
+    <p>Dados de contato e de orçamento ficam guardados enquanto durar o atendimento e por até 5 anos depois do último contato, para cumprir obrigações legais e permitir novos pedidos. Dados de navegação seguem os prazos das ferramentas de medição, de até 14 meses. Depois disso, os dados são apagados ou anonimizados.</p>
+
+    <h2>8. Seus direitos</h2>
+    <p>Você pode, a qualquer momento e sem custo: confirmar se tratamos seus dados; acessá-los; corrigir dados incompletos ou desatualizados; pedir anonimização, bloqueio ou eliminação de dados desnecessários; pedir a portabilidade; saber com quem compartilhamos; revogar o consentimento; e se opor a um tratamento. Basta escrever para <a href={`mailto:${empresa.email}`}>{empresa.email}</a>. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h2>9. Segurança</h2>
+    <p>O site usa conexão criptografada (HTTPS), e o acesso aos dados de atendimento é restrito a quem precisa deles para trabalhar. Nenhum sistema é totalmente imune a incidentes; se algum ocorrer e puder causar risco a você, avisaremos e comunicaremos a ANPD conforme a lei.</p>
+
+    <h2>10. Crianças e adolescentes</h2>
+    <p>O site não é direcionado a menores de 18 anos. Pedidos de menores devem ser feitos por um responsável.</p>
+
+    <h2>11. Mudanças nesta política</h2>
+    <p>Podemos atualizar esta política para refletir mudanças no site ou na lei. A data da última atualização fica sempre no topo desta página.</p>
+  </div>
+</section>
+</Base>

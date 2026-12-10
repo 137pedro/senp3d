@@ -1,0 +1,26 @@
+{
+  "titulo": "Projetos sob medida",
+  "slug": "sob-medida",
+  "resumo": "Peças que ainda não existem. A gente desenha com você.",
+  "headline": "Se ainda não existe, a gente desenha.",
+  "texto": "Peças técnicas, reposições e protótipos criados do zero. Começamos por uma conversa e um rascunho, e você aprova o modelo antes da impressão.",
+  "beneficios": [
+    {
+      "titulo": "Aprovação antes",
+      "texto": "Você vê o modelo e aprova antes de imprimir."
+    },
+    {
+      "titulo": "Pedido mínimo de 10",
+      "texto": "Pequenas séries com o mesmo cuidado da primeira peça."
+    },
+    {
+      "titulo": "5 dias úteis",
+      "texto": "Prazo de produção depois da aprovação do modelo."
+    }
+  ],
+  "producoes": [
+    "estilete-dobravel"
+  ],
+  "status": true,
+  "ordem": 6
+}

@@ -1,0 +1,8 @@
+{
+  "nome": "Nome do cliente",
+  "texto": "Cadastre aqui avaliações reais de quem já comprou.",
+  "nota": 5,
+  "origem": "manual",
+  "status": false,
+  "ordem": 1
+}

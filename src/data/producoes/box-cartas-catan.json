@@ -1,0 +1,18 @@
+{
+  "titulo": "Box organizadora de cartas",
+  "subtitulo": "Jogos de tabuleiro",
+  "novo": true,
+  "fotos": [
+    {
+      "imagem": "/img/p-catan-a.webp",
+      "legenda": ""
+    },
+    {
+      "imagem": "/img/p-catan-b.webp",
+      "legenda": ""
+    }
+  ],
+  "servico": "",
+  "status": true,
+  "ordem": 1
+}

@@ -1,0 +1,26 @@
+{
+  "titulo": "Organização",
+  "slug": "organizacao",
+  "resumo": "Suportes, divisórias e encaixes para o dia a dia.",
+  "headline": "Cada coisa no seu lugar, do seu jeito.",
+  "texto": "Organizadores, suportes e divisórias feitos na medida do que você precisa guardar, de cartas de jogo a ferramentas.",
+  "beneficios": [
+    {
+      "titulo": "Aprovação antes",
+      "texto": "Você vê o modelo e aprova antes de imprimir."
+    },
+    {
+      "titulo": "Pedido mínimo de 10",
+      "texto": "Pequenas séries com o mesmo cuidado da primeira peça."
+    },
+    {
+      "titulo": "5 dias úteis",
+      "texto": "Prazo de produção depois da aprovação do modelo."
+    }
+  ],
+  "producoes": [
+    "box-cartas-catan"
+  ],
+  "status": true,
+  "ordem": 3
+}
