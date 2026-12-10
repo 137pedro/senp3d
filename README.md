@@ -51,3 +51,13 @@ crie um formulário grátis em formspree.io com o e-mail senp3d@gmail.com e cole
 npm install
 npm run dev
 ```
+
+## Google (SEO e indexação)
+
+O site já sai pronto para o Google: título, descrição e imagem de compartilhamento em cada página, dados estruturados (empresa, serviços, FAQ), `robots.txt` e `sitemap-index.xml` gerados no build. O endereço `senp3d.pages.dev` é marcado como `noindex` para não competir com o domínio.
+
+1. **Endereço único:** na Cloudflare, em *senp3d.com.br › Rules › Redirect Rules*, criar a regra pelo modelo *Redirect from WWW to Root* (301). Assim `www.senp3d.com.br` passa a levar para `senp3d.com.br`, que é o endereço oficial (canonical).
+2. **Search Console:** em search.google.com/search-console, *Adicionar propriedade › Domínio › senp3d.com.br*. Como o DNS está na Cloudflare, a verificação é automática (botão *Verificar com a Cloudflare*). Se preferir a verificação por tag HTML, cole o código em *Painel › Configurações › Rastreamento › Verificação do Google*.
+3. **Sitemap:** no Search Console, *Sitemaps › enviar* `https://senp3d.com.br/sitemap-index.xml`.
+4. **Pedir indexação:** em *Inspeção de URL*, colar `https://senp3d.com.br/` e clicar em *Solicitar indexação* (repetir para as páginas de serviço, se quiser acelerar).
+5. **Bing (opcional):** bing.com/webmasters › importar do Search Console.
