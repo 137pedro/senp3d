@@ -42,9 +42,11 @@ $$('[data-name]').forEach((sec) => ScrollTrigger.create({ trigger: sec, start: '
 
 /* hero */
 if ($('.hero')) {
-  gsap.from('.hero h1 .ln > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.12, delay: 0.15 });
+  gsap.from('.hero .hero-title .ln > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.12, delay: 0.15 });
   gsap.from('.hero .sub, .hero .copy .eyebrow-hero, .hud', { opacity: 0, y: 20, duration: 1, delay: 0.6, stagger: 0.1 });
-  if (!RM) {
+  const hv = $('.hero video');
+  if (hv) { const play = () => hv.play().catch(() => {}); play(); addEventListener('touchstart', play, { once: true, passive: true }); }
+  if (!RM && matchMedia('(min-width: 901px)').matches) {
     gsap.to('.hero .media', { scale: 1.08, xPercent: -4, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero .copy', { y: -80, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
   }

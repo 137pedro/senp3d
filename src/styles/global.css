@@ -50,8 +50,8 @@ header .btn{padding:11px 18px;font-size:14px}
 .hero .hero-title .ln span{display:block}
 .hero .sub{display:grid;gap:28px;margin-top:24px}
 .hero .sub p{max-width:440px;color:#c9ccd4}
-.hud{position:absolute;z-index:2;color:#c9ccd4}
-.hud.tl{top:auto;bottom:32px;right:var(--pad);text-align:right}
+.hud{position:absolute;z-index:3;color:#c9ccd4}
+.hud.tl{top:auto;bottom:32px;right:calc(var(--pad) + 72px);text-align:right}
 .hud i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--o);margin-right:8px;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.2}}
 
@@ -220,16 +220,21 @@ footer .bot{display:flex;justify-content:space-between;color:var(--mute);margin-
 @media (max-width:900px){
  :root{--rail:0px}
  .rail{display:none}
- .layerTag{left:16px;bottom:14px}
+ .layerTag{display:none}
  header nav{display:none}
  header .logo{width:120px}
  .pillars,.proc .steps{grid-template-columns:1fr 1fr;row-gap:40px}
  .proc .bar{display:none}
  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
  .tile.big{grid-column:span 2}
- .hero .media{left:0}
- .hero .media::after{background:linear-gradient(0deg,var(--g) 30%,rgba(17,19,24,.4) 70%,rgba(17,19,24,.7))}
- .hero .copy{top:auto;bottom:40px;transform:none}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column;padding:104px 0 36px}
+ .hero .copy{position:relative;top:auto;transform:none;order:1}
+ .hero .hero-title{font-size:clamp(40px,12vw,60px)}
+ .hero .sub{gap:22px}
+ .hero .media{position:relative;order:2;inset:auto;margin:34px var(--pad) 0;aspect-ratio:4/3;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+ .hero .media::after{background:linear-gradient(180deg,transparent 55%,rgba(17,19,24,.75))}
+ .hud.tl{bottom:14px;left:16px;right:auto;text-align:left;font-size:10px}
+ .hero .btn{padding:14px 20px;font-size:14px}
  .stage{display:none}
  .items .it{min-height:auto;padding:48px 0}
  .items .it .mob{display:block;border-radius:18px;overflow:hidden;margin-bottom:24px;aspect-ratio:4/3;background:#fff}
