@@ -39,7 +39,7 @@ const consentDefault = rt.modoCookies === 'pedir' ? 'denied' : 'granted';
 <meta name="description" content={desc}>
 {seo.keywords && <meta name="keywords" content={seo.keywords}>}
 <link rel="canonical" href={canonical}>
-{noindex && <meta name="robots" content="noindex,follow">}
+{noindex ? <meta name="robots" content="noindex,follow"> : <meta name="robots" content="index,follow,max-image-preview:large">}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content={empresa.nome}>
@@ -47,7 +47,13 @@ const consentDefault = rt.modoCookies === 'pedir' ? 'denied' : 'granted';
 <meta property="og:description" content={desc}>
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={`${empresa.nome}, impressão 3D em Curitiba`}>
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={pageTitle}>
+<meta name="twitter:description" content={desc}>
+<meta name="twitter:image" content={ogImage}>
 <meta name="theme-color" content="#111318">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
